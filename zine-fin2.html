@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Printable 8-Page Mini Zine (A4 Landscape)</title>
+<style>
+  @import url('https://googleapis.com');
+
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #e9e2d0;
+    font-family: 'Quicksand', sans-serif;
+    color: #5c4332;
+  }
+
+  .sheet {
+    width: 297mm;
+    height: 210mm;
+    background: #fdf7e7;
+    margin: 10px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 74.25mm);
+    grid-template-rows: repeat(2, 105mm);
+    position: relative;
+  }
+
+  @media print {
+    body { background: none; }
+    .sheet { margin: 0; }
+  }
+
+  .panel {
+    width: 74.25mm;
+    height: 105mm;
+    background-color: #fdf7e7;
+    border: 1.5mm solid #dce3c8;
+    outline: 0.25mm dashed #cbbba0;
+    padding: 4.5mm 5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Η πάνω σειρά γυρίζει 180 μοίρες για σωστό δίπλωμα */
+  .upside-down {
+    transform: rotate(180deg);
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #e6eed6;
+    color: #567346;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 5.5pt;
+    padding: 1mm 2.5mm;
+    border-radius: 12px;
+    letter-spacing: 0.3px;
+    align-self: flex-start;
+  }
+
+  .cover-badge {
+    align-self: center;
+    background-color: #fae1b8;
+    color: #b85d28;
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: #c85a28;
+    font-size: 11.5pt;
+    line-height: 1.12;
+    text-align: center;
+    margin: 1mm 0;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 6pt;
+    color: #6d7f56;
+    font-weight: 600;
+    margin: 0 0 1mm 0;
+  }
+
+  h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #c85a28;
+    font-size: 8.5pt;
+    line-height: 1.15;
+    margin: 1mm 0;
+  }
+
+  .img-box {
+    width: 100%;
+    border-radius: 7px;
+    border: 1.2px solid #e6c994;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .img-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .cover-img img { max-height: 44mm; }
+  .inner-img img { max-height: 36mm; }
+
+  p {
+    font-size: 6pt;
+    line-height: 1.38;
+    margin: 0 0 1mm 0;
+    font-weight: 500;
+  }
+
+  .quote-box {
+    background-color: #faecd1;
+    border-left: 2px solid #e59838;
+    padding: 1.2mm 2.2mm;
+    border-radius: 0 5px 5px 0;
+    font-style: italic;
+    font-weight: 700;
+    color: #9e4b1f;
+    font-size: 5.8pt;
+  }
+
+  .zine-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    height: 5.8mm;
+    margin: 0 auto;
+    background-color: #c85a28;
+    color: #fdf7e7;
+    text-decoration: none;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 6pt;
+    border-radius: 15px;
+    letter-spacing: 0.2px;
+  }
+
+  .btn-sage {
+    background-color: #567346;
+  }
+
+  .footer-num {
+    text-align: center;
+    font-size: 5pt;
+    color: #a6927c;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <!-- ΠΑΝΩ ΣΕΙΡΑ (ΑΝΑΠΟΔΑ): Σελίδες 5, 4, 3, 2 -->
+
+  <!-- PAGE 5: RITUAL 3 -->
+  <div class="panel upside-down">
+    <div class="badge">RITUAL 03 • PLAYFUL RESET</div>
+    <div class="img-box inner-img"><img src="5.png" alt="Ritual 3"></div>
+    <div>
+      <h2>Trade Doomscrolling for a 3-Minute Play</h2>
+      <p>When your brain feels foggy, endless scrolling drains you. Take a tiny, playful pause—a quick mini-game or creative toy to refresh your focus.</p>
+    </div>
+    <a href="https://hushreef.vercel.app/" class="zine-btn btn-sage">🎮 Try My 3-Minute Mini-Game</a>
+    <div class="footer-num">05</div>
+  </div>
+
+  <!-- PAGE 4: RITUAL 2 -->
+  <div class="panel upside-down">
+    <div class="badge">RITUAL 02 • SOUNDTRACK</div>
+    <div class="img-box inner-img"><img src="4.png" alt="Ritual 2"></div>
+    <div>
+      <h2>Score Your Ordinary Moments</h2>
+      <p>Turn washing dishes, walking, or tidying your desk into a scene from an indie movie. Put on soft melodies or acoustic tunes that match your mood.</p>
+    </div>
+    <a href="https://lofi-bonsai.vercel.app/" class="zine-btn btn-sage">🎵 Listen to a Cozy Track</a>
+    <div class="footer-num">04</div>
+  </div>
+
+  <!-- PAGE 3: RITUAL 1 -->
+  <div class="panel upside-down">
+    <div class="badge">RITUAL 01 • THE GOLDEN CUP</div>
+    <div class="img-box inner-img"><img src="3.png" alt="Ritual 1"></div>
+    <div>
+      <h2>The Screen-Free First 10 Minutes</h2>
+      <p>Before checking notifications or your to-do list, hold a warm cup of coffee or tea and look out the window. Let your mind wake up gently.</p>
+    </div>
+    <div class="quote-box">“The world can wait until your tea cools down.”</div>
+    <div class="footer-num">03</div>
+  </div>
+
+  <!-- PAGE 2: WELCOME -->
+  <div class="panel upside-down">
+    <div class="badge">WELCOME NOTE</div>
+    <div class="img-box inner-img"><img src="2.png" alt="Icons"></div>
+    <div>
+      <h2>Take a Deep Breath</h2>
+      <p>Life moves fast, and screens easily steal our quiet moments. This tiny zine is a gentle reminder to slow down and turn ordinary hours into sanctuaries.</p>
+    </div>
+    <div class="footer-num">02</div>
+  </div>
+
+  <!-- ΚΑΤΩ ΣΕΙΡΑ (ΚΑΝΟΝΙΚΑ): Σελίδες 6, 7, 8 (Οπισθόφυλλο), 1 (Εξώφυλλο) -->
+
+  <!-- PAGE 6: RITUAL 4 -->
+  <div class="panel">
+    <div class="badge">RITUAL 04 • TINY WINS</div>
+    <div class="img-box inner-img"><img src="6.png" alt="Ritual 4"></div>
+    <div>
+      <h2>Collect One Small Win a Day</h2>
+      <p>You don’t have to move mountains every day. Write down one tiny thing that made you smile—watering a plant, sending a kind text, or finishing a small task.</p>
+    </div>
+    <div class="footer-num">06</div>
+  </div>
+
+  <!-- PAGE 7: RITUAL 5 -->
+  <div class="panel">
+    <div class="badge">RITUAL 05 • WIND-DOWN</div>
+    <div class="img-box inner-img"><img src="7.png" alt="Ritual 5"></div>
+    <div>
+      <h2>Dim the Lights, Catch a Star</h2>
+      <p>Thirty minutes before sleep, switch off harsh overhead lights. Put on a warm lamp, let the day fade out, and give yourself permission to rest and dream.</p>
+    </div>
+    <div class="footer-num">07</div>
+  </div>
+
+  <!-- PAGE 8: BACK COVER -->
+  <div class="panel">
+    <div class="badge cover-badge">UNTIL NEXT TIME</div>
+    <div class="img-box inner-img"><img src="8.png" alt="Back Cover"></div>
+    <div style="text-align: center;">
+      <h2>Made in a Cozy Digital Corner</h2>
+      <p>Thank you for taking a few quiet minutes with this little zine. Crafted with love, melodies & tiny apps.</p>
+    </div>
+    <a href="https://vercel.app" class="zine-btn">🌿 YourSite.com</a>
+    <div class="footer-num">08</div>
+  </div>
+
+  <!-- PAGE 1: COVER -->
+  <div class="panel">
+    <div class="badge cover-badge">POCKET COZY GUIDE</div>
+    <div>
+      <h1>5 Little Rituals to Romanticize Your Everyday</h1>
+      <p class="subtitle">Slow moments, cozy breaks & digital daydreams</p>
+    </div>
+    <div class="img-box cover-img"><img src="1.png" alt="Cover"></div>
+    <a href="https://vercel.app" class="zine-btn">✨ Dina's Place ✨</a>
+  </div>
+
+</div>
+
+</body>
+</html>
